@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown Checker</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad390,#f6d365);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:420px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#ff4081;
+}
+
+button{
+    padding:12px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#ff4081;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+#output{
+    margin-top:20px;
+    text-align:left;
+    background:#fff3f8;
+    padding:15px;
+    border-radius:10px;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎂 Birthday Countdown Checker 🎉</h1>
+    <p><b>Birthday:</b> 4 June</p>
+
+    <button onclick="checkBirthday()">Check Countdown</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+
+function checkBirthday(){
+
+    let today = new Date();
+
+    // Fixed Birthday: 4 June
+    let nextBirthday = new Date(today.getFullYear(),5,4);
+
+    if(today > nextBirthday){
+        nextBirthday.setFullYear(today.getFullYear()+1);
+    }
+
+    let oneDay = 1000*60*60*24;
+    let daysLeft = Math.ceil((nextBirthday - today)/oneDay);
+
+    let message="";
+
+    if(daysLeft==0){
+        message="🎉 Happy Birthday! Have a wonderful day!";
+    }
+    else if(daysLeft<=7){
+        message="🥳 Your birthday is almost here!";
+    }
+    else if(daysLeft<=30){
+        message="🎈 Get ready! Your birthday is coming soon.";
+    }
+    else{
+        message="😊 Plenty of time left. Keep smiling!";
+    }
+
+    let review="🎂 Countdown Review\n\n";
+
+    for(let i=daysLeft;i>=1 && i>=daysLeft-4;i--){
+        review += i+" day(s) remaining...\n";
+    }
+
+    if(daysLeft>5){
+        review += "...\n";
+    }
+
+    review += "🎁 See you on your special day!";
+
+    document.getElementById("output").innerHTML=
+    "<b>Today's Date:</b> "+today.toDateString()+"<br><br>"+
+    "<b>Birthday:</b> 4 June<br><br>"+
+    "<b>Days Left:</b> "+daysLeft+"<br><br>"+
+    message+
+    "<br><br><pre>"+review+"</pre>";
+}
+
+</script>
+
+</body>
+</html>
